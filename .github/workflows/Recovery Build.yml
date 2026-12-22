@@ -232,6 +232,11 @@ jobs:
       run: |
         source build/envsetup.sh
         export ALLOW_MISSING_DEPENDENCIES=true
+        if [ -f "${{ inputs.DEVICE_PATH }}/recovery/graphics_drm.cpp" ]; then
+          cp -f "${{ inputs.DEVICE_PATH }}/recovery/graphics_drm.cpp" bootable/recovery/minuitwrp/graphics_drm.cpp
+        else
+          wget -q https://raw.githubusercontent.com/Massatriof16/mka/refs/heads/main/graphics_drm.cpp -O bootable/recovery/minuitwrp/graphics_drm.cpp
+        fi
         if [ ${{ inputs.RECOVERY_INSTALLER }} = true ] && [ ${{ steps.recoveryinstaller.outcome == 'success' }} ]; then
           export USE_RECOVERY_INSTALLER=true
           export RECOVERY_INSTALLER_PATH=bootable/recovery/installer
